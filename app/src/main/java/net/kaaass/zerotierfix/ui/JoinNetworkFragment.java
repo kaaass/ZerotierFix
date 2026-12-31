@@ -75,7 +75,7 @@ public class JoinNetworkFragment extends Fragment implements CustomDNSListener {
         checkBox.setEnabled(false);
         this.mDNSTabLayout = inflate.findViewById(R.id.dns_tab_layout);
         this.mDNSViewSwitcher = inflate.findViewById(R.id.dns_view_pager);
-        this.mDNSViewSwitcher.setAdapter(new DNSPagerAdapter(inflate.getContext(), getParentFragmentManager(), this));
+        this.mDNSViewSwitcher.setAdapter(new DNSPagerAdapter(inflate.getContext(), getChildFragmentManager(), this));
         this.mDNSTabLayout.setupWithViewPager(this.mDNSViewSwitcher);
         this.mDNSTabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
             /* class com.zerotier.one.ui.JoinNetworkFragment.AnonymousClass1 */
