@@ -1,5 +1,6 @@
 package net.kaaass.zerotierfix.ui;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -8,6 +9,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 
 import net.kaaass.zerotierfix.R;
@@ -33,6 +35,25 @@ public class CustomDNSFragment extends Fragment {
     }
 
     @Override
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+        if (this.mListener == null) {
+            Fragment parent = getParentFragment();
+            if (parent instanceof CustomDNSListener) {
+                this.mListener = (CustomDNSListener) parent;
+            } else if (context instanceof CustomDNSListener) {
+                this.mListener = (CustomDNSListener) context;
+            }
+        }
+    }
+
+    @Override
+    public void onDetach() {
+        super.onDetach();
+        this.mListener = null;
+    }
+
+    @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
     }
@@ -49,11 +70,15 @@ public class CustomDNSFragment extends Fragment {
             public void validate(EditText editText, String str) {
                 if (InetAddressValidator.getInstance().isValid(str)) {
                     editText.setError(null);
-                    CustomDNSFragment.this.mListener.setDNSv4_1(str);
+                    if (CustomDNSFragment.this.mListener != null) {
+                        CustomDNSFragment.this.mListener.setDNSv4_1(str);
+                    }
                     return;
                 }
                 editText.setError(getString(R.string.invalid_ipv4_dns));
-                CustomDNSFragment.this.mListener.setDNSv4_1("");
+                if (CustomDNSFragment.this.mListener != null) {
+                    CustomDNSFragment.this.mListener.setDNSv4_1("");
+                }
             }
         });
         EditText textDns4_2 = inflate.findViewById(R.id.join_network_dns4_2);
@@ -64,11 +89,15 @@ public class CustomDNSFragment extends Fragment {
             public void validate(EditText editText, String str) {
                 if (InetAddressValidator.getInstance().isValid(str)) {
                     editText.setError(null);
-                    CustomDNSFragment.this.mListener.setDNSv4_2(str);
+                    if (CustomDNSFragment.this.mListener != null) {
+                        CustomDNSFragment.this.mListener.setDNSv4_2(str);
+                    }
                     return;
                 }
                 editText.setError(getString(R.string.invalid_ipv4_dns));
-                CustomDNSFragment.this.mListener.setDNSv4_2("");
+                if (CustomDNSFragment.this.mListener != null) {
+                    CustomDNSFragment.this.mListener.setDNSv4_2("");
+                }
             }
         });
         // 设置 DNS IPv6
@@ -80,11 +109,15 @@ public class CustomDNSFragment extends Fragment {
             public void validate(EditText editText, String str) {
                 if (InetAddressValidator.getInstance().isValid(str)) {
                     editText.setError(null);
-                    CustomDNSFragment.this.mListener.setDNSv6_1(str);
+                    if (CustomDNSFragment.this.mListener != null) {
+                        CustomDNSFragment.this.mListener.setDNSv6_1(str);
+                    }
                     return;
                 }
                 editText.setError(getString(R.string.invalid_ipv6_dns));
-                CustomDNSFragment.this.mListener.setDNSv6_1("");
+                if (CustomDNSFragment.this.mListener != null) {
+                    CustomDNSFragment.this.mListener.setDNSv6_1("");
+                }
             }
         });
         EditText textDns6_2 = inflate.findViewById(R.id.join_network_dns6_2);
@@ -95,11 +128,15 @@ public class CustomDNSFragment extends Fragment {
             public void validate(EditText editText, String str) {
                 if (InetAddressValidator.getInstance().isValid(str)) {
                     editText.setError(null);
-                    CustomDNSFragment.this.mListener.setDNSv6_2(str);
+                    if (CustomDNSFragment.this.mListener != null) {
+                        CustomDNSFragment.this.mListener.setDNSv6_2(str);
+                    }
                     return;
                 }
                 editText.setError(getString(R.string.invalid_ipv6_dns));
-                CustomDNSFragment.this.mListener.setDNSv6_2("");
+                if (CustomDNSFragment.this.mListener != null) {
+                    CustomDNSFragment.this.mListener.setDNSv6_2("");
+                }
             }
         });
         return inflate;
